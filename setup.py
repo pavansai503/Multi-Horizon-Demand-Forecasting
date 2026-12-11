@@ -1,5 +1,5 @@
 '''
-This script aims to build my entire project as a package.
+This script builds the Multi-Horizon Demand Forecasting project as an installable package.
 '''
 
 from setuptools import find_packages, setup
@@ -7,35 +7,38 @@ from typing import List
 
 
 HYPHEN_E_DOT = '-e .'
-def get_requirements(file_path:str)->List[str]:
-    '''
-        This function returns the list of packages in requirements.txt.
 
-        Parameters
-        ----------
-        @param file_path: The path of requirements.txt file [type: string].
-        
-        Return
-        ------
-        @return requirements: List of strings containing the packages required for the project.
+
+def get_requirements(file_path: str) -> List[str]:
     '''
-    requirements = list()
+    Returns the list of packages in requirements.txt.
+
+    Parameters
+    ----------
+    file_path : str
+        The path to the requirements.txt file.
+
+    Returns
+    -------
+    List[str]
+        List of package requirement strings for the project.
+    '''
+    requirements = []
     with open(file_path) as file:
-        requirements = file.readlines()
-        requirements = [req.replace('\n', '') for req in requirements]
+        requirements = [req.strip() for req in file.readlines()]
 
         if HYPHEN_E_DOT in requirements:
             requirements.remove(HYPHEN_E_DOT)
-    
+
     return requirements
 
 
-# Defining the setup.
 setup(
-    name = 'Store Item Demand Forecasting',
-    version = '0.0.1',
-    author = 'Pedro Almeida',
-    author_email = 'pedrooalmeida.net@gmail.com',
-    packages = find_packages(),
-    install_requires = get_requirements('requirements.txt')
+    name='multi-horizon-demand-forecasting',
+    version='0.1.0',
+    description='End-to-end multi-horizon retail store-item demand forecasting pipeline with LightGBM and SHAP.',
+    author='Gandi Pavan Sai Kumar',
+    author_email='pavansai738291@gmail.com',
+    packages=find_packages(),
+    install_requires=get_requirements('requirements.txt'),
 )
